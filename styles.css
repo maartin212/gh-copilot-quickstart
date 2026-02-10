@@ -1,3 +1,35 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --container-bg: white;
+    --text-primary: #333;
+    --text-secondary: #999;
+    --border-light: #e0e0e0;
+    --bg-item: #f8f9fa;
+    --bg-item-hover: #efefef;
+    --input-focus: #667eea;
+    --button-primary: #667eea;
+    --button-primary-hover: #764ba2;
+    --button-danger: #ff6b6b;
+    --button-danger-hover: #ff5252;
+    --shadow: rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    --container-bg: #2d2d44;
+    --text-primary: #e0e0e0;
+    --text-secondary: #888;
+    --border-light: #404050;
+    --bg-item: #3a3a52;
+    --bg-item-hover: #474766;
+    --input-focus: #667eea;
+    --button-primary: #667eea;
+    --button-primary-hover: #764ba2;
+    --button-danger: #ff6b6b;
+    --button-danger-hover: #ff5252;
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,25 +38,27 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--bg-gradient);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    transition: background 0.3s ease;
 }
 
 .container {
-    background: white;
+    background: var(--container-bg);
     border-radius: 15px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 40px var(--shadow);
     width: 100%;
     max-width: 500px;
     padding: 30px;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 h1 {
-    color: #333;
+    color: var(--text-primary);
     margin-bottom: 30px;
     text-align: center;
     font-size: 28px;
@@ -36,23 +70,32 @@ h1 {
     margin-bottom: 30px;
 }
 
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
 #todoInput {
     flex: 1;
     padding: 12px 15px;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--border-light);
     border-radius: 8px;
     font-size: 16px;
     transition: border-color 0.3s;
+    background: var(--container-bg);
+    color: var(--text-primary);
 }
 
 #todoInput:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: var(--input-focus);
 }
 
 button {
     padding: 12px 25px;
-    background: #667eea;
+    background: var(--button-primary);
     color: white;
     border: none;
     border-radius: 8px;
@@ -63,7 +106,7 @@ button {
 }
 
 button:hover {
-    background: #764ba2;
+    background: var(--button-primary-hover);
 }
 
 button:active {
@@ -75,7 +118,7 @@ button:active {
 }
 
 .todo-item {
-    background: #f8f9fa;
+    background: var(--bg-item);
     padding: 15px;
     margin-bottom: 10px;
     border-radius: 8px;
@@ -84,6 +127,7 @@ button:active {
     align-items: center;
     animation: slideIn 0.3s ease-out;
     gap: 15px;
+    transition: background 0.3s ease;
 }
 
 .todo-checkbox {
@@ -105,11 +149,11 @@ button:active {
 }
 
 .todo-item:hover {
-    background: #efefef;
+    background: var(--bg-item-hover);
 }
 
 .todo-text {
-    color: #333;
+    color: var(--text-primary);
     font-size: 16px;
     flex: 1;
     cursor: pointer;
@@ -117,24 +161,53 @@ button:active {
 }
 
 .todo-text.completed {
-    color: #999;
+    color: var(--text-secondary);
     text-decoration: line-through;
 }
 
 .delete-btn {
-    background: #ff6b6b;
+    background: var(--button-danger);
     padding: 8px 15px;
     font-size: 14px;
     border-radius: 5px;
 }
 
 .delete-btn:hover {
-    background: #ff5252;
+    background: var(--button-danger-hover);
 }
 
 .empty-state {
     text-align: center;
-    color: #999;
+    color: var(--text-secondary);
     padding: 40px 20px;
     font-size: 16px;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 2px solid var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.theme-toggle:hover {
+    background: rgba(102, 126, 234, 0.1);
+    border-color: var(--button-primary);
+}
+
+.theme-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:active .theme-icon {
+    transform: rotate(20deg);
 }
